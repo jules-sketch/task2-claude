@@ -29,8 +29,23 @@
             <button onclick="clearDisplay()">C</button>
 
             <button onclick="calculate()" class="span-four">=</button>
+            <button onclick="toggleHistory()" class="history-btn span-four">History</button>
         </div>
     </div>
+
+    <div id="historyPanel" class="history-panel">
+        <div class="history-header">
+            <h3>Calculation History</h3>
+            <div class="history-controls">
+                <button onclick="clearHistory()" class="clear-history-btn">Clear</button>
+                <button onclick="toggleHistory()" class="close-history-btn">Close</button>
+            </div>
+        </div>
+        <div id="historyList" class="history-list">
+            <div class="history-empty">No calculations yet</div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>

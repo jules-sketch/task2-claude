@@ -56,6 +56,7 @@ let operator = '';
 let firstOperand = '';
 let expression = '';
 let calculationDone = false;
+let history = [];
 
 const updateDisplay = () => {
     document.getElementById('expression').value = expression;
@@ -134,10 +135,71 @@ const calculate = () => {
     const romanResult = (typeof result === 'number') ? arabicToRoman(result) : result;
     expression += ` = ${romanResult}`;
     currentInput = romanResult;
+
+    // Save to history (only if not an error)
+    if (result !== 'Error') {
+        addToHistory(expression);
+    }
+
     updateDisplay();
 
     firstOperand = currentInput;
     currentInput = '';
     operator = '';
     calculationDone = true;
+};
+
+const addToHistory = (calculation) => {
+    history.push({
+        expression: calculation,
+        timestamp: new Date().toLocaleString()
+    });
+    updateHistoryDisplay();
+};
+
+const toggleHistory = () => {
+    const historyPanel = document.getElementById('historyPanel');
+    if (historyPanel.style.display === 'none' || historyPanel.style.display === '') {
+        historyPanel.style.display = 'block';
+        updateHistoryDisplay();
+    } else {
+        historyPanel.style.display = 'none';
+    }
+};
+
+const updateHistoryDisplay = () => {
+    const historyList = document.getElementById('historyList');
+    if (history.length === 0) {
+        historyList.innerHTML = '<div class="history-empty">No calculations yet</div>';
+        return;
+    }
+
+    historyList.innerHTML = history.map((item, index) => `
+        <div class="history-item" onclick="useHistoryItem(${index})">
+            <div class="history-expression">${item.expression}</div>
+            <div class="history-timestamp">${item.timestamp}</div>
+        </div>
+    `).reverse().join('');
+};
+
+const useHistoryItem = (index) => {
+    const item = history[index];
+    const resultMatch = item.expression.match(/=\s*(.+)$/);
+    if (resultMatch) {
+        const result = resultMatch[1].trim();
+        currentInput = result;
+        expression = result;
+        firstOperand = result;
+        operator = '';
+        calculationDone = false;
+        updateDisplay();
+        toggleHistory();
+    }
+};
+
+const clearHistory = () => {
+    if (confirm('Clear all history?')) {
+        history = [];
+        updateHistoryDisplay();
+    }
 };
