@@ -72,3 +72,118 @@ button:hover {
 .span-four {
     grid-column: span 4;
 }
+
+.history-btn {
+    background-color: #9370db;
+}
+
+.history-btn:hover {
+    background-color: #8a5fd1;
+}
+
+/* History Modal Styles */
+.history-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.history-content {
+    background-color: #add8e6;
+    margin: 5% auto;
+    padding: 20px;
+    border: 2px solid #00008b;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #00008b;
+    padding-bottom: 10px;
+}
+
+.history-header h2 {
+    margin: 0;
+    color: #000080;
+    font-size: 1.8em;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2em;
+    cursor: pointer;
+    color: #000080;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-btn:hover {
+    color: #ff0000;
+    background: none;
+}
+
+.history-list {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 40px;
+    color: #000080;
+    font-size: 1.2em;
+}
+
+.history-item {
+    background-color: #f0f8ff;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #0000cd;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.history-calculation {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #000080;
+}
+
+.history-timestamp {
+    font-size: 0.9em;
+    color: #4682b4;
+}
+
+.history-footer {
+    display: flex;
+    justify-content: center;
+}
+
+.clear-history-btn {
+    background-color: #dc143c;
+    padding: 12px 30px;
+    font-size: 1em;
+}
+
+.clear-history-btn:hover {
+    background-color: #b22222;
+}
