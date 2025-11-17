@@ -56,6 +56,7 @@ let operator = '';
 let firstOperand = '';
 let expression = '';
 let calculationDone = false;
+let history = [];
 
 const updateDisplay = () => {
     document.getElementById('expression').value = expression;
@@ -136,8 +137,57 @@ const calculate = () => {
     currentInput = romanResult;
     updateDisplay();
 
+    // Save to history
+    history.push({
+        expression: expression,
+        timestamp: new Date().toLocaleString()
+    });
+
     firstOperand = currentInput;
     currentInput = '';
     operator = '';
     calculationDone = true;
+};
+
+const toggleHistory = () => {
+    const historyPanel = document.getElementById('historyPanel');
+    if (historyPanel.style.display === 'none' || historyPanel.style.display === '') {
+        showHistory();
+    } else {
+        hideHistory();
+    }
+};
+
+const showHistory = () => {
+    const historyPanel = document.getElementById('historyPanel');
+    const historyList = document.getElementById('historyList');
+
+    historyList.innerHTML = '';
+
+    if (history.length === 0) {
+        historyList.innerHTML = '<div class="history-item">No calculations yet</div>';
+    } else {
+        // Show history in reverse order (most recent first)
+        for (let i = history.length - 1; i >= 0; i--) {
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            item.innerHTML = `
+                <div class="history-expression">${history[i].expression}</div>
+                <div class="history-timestamp">${history[i].timestamp}</div>
+            `;
+            historyList.appendChild(item);
+        }
+    }
+
+    historyPanel.style.display = 'block';
+};
+
+const hideHistory = () => {
+    const historyPanel = document.getElementById('historyPanel');
+    historyPanel.style.display = 'none';
+};
+
+const clearHistory = () => {
+    history = [];
+    showHistory();
 };
