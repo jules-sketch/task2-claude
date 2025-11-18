@@ -7,6 +7,12 @@ body {
     margin: 0;
 }
 
+.calculator-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
 .calculator {
     border: 2px solid #00008b;
     border-radius: 10px;
@@ -71,4 +77,68 @@ button:hover {
 
 .span-four {
     grid-column: span 4;
+}
+
+/* History Panel Styles */
+.history-panel {
+    border: 2px solid #00008b;
+    border-radius: 10px;
+    padding: 15px;
+    background-color: #add8e6;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    width: 250px;
+    max-height: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-panel h3 {
+    margin: 0 0 10px 0;
+    color: #00008b;
+    text-align: center;
+    font-size: 1.2em;
+}
+
+#historyList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    flex-grow: 1;
+    max-height: 300px;
+}
+
+#historyList li {
+    padding: 8px 10px;
+    margin-bottom: 5px;
+    background-color: #f0f8ff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: #000080;
+    border: 1px solid #4682b4;
+    transition: background-color 0.2s;
+}
+
+#historyList li:hover {
+    background-color: #d0e8ff;
+}
+
+.history-expr {
+    word-break: break-all;
+}
+
+.clear-history-btn {
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 0.9em;
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.clear-history-btn:hover {
+    background-color: #c82333;
 }

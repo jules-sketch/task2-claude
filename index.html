@@ -7,28 +7,35 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display">
-            <input type="text" id="expression" disabled>
-            <input type="text" id="result" disabled>
+    <div class="calculator-wrapper">
+        <div class="calculator">
+            <div class="display">
+                <input type="text" id="expression" disabled>
+                <input type="text" id="result" disabled>
+            </div>
+            <div class="buttons">
+                <button onclick="appendValue('I')">I</button>
+                <button onclick="appendValue('V')">V</button>
+                <button onclick="appendValue('X')">X</button>
+                <button class="operator" onclick="appendOperator('+')">+</button>
+
+                <button onclick="appendValue('L')">L</button>
+                <button onclick="appendValue('C')">C</button>
+                <button onclick="appendValue('D')">D</button>
+                <button class="operator" onclick="appendOperator('-')">-</button>
+
+                <button onclick="appendValue('M')">M</button>
+                <button class="operator" onclick="appendOperator('*')">*</button>
+                <button class="operator" onclick="appendOperator('/')">/</button>
+                <button onclick="clearDisplay()">C</button>
+
+                <button onclick="calculate()" class="span-four">=</button>
+            </div>
         </div>
-        <div class="buttons">
-            <button onclick="appendValue('I')">I</button>
-            <button onclick="appendValue('V')">V</button>
-            <button onclick="appendValue('X')">X</button>
-            <button class="operator" onclick="appendOperator('+')">+</button>
-
-            <button onclick="appendValue('L')">L</button>
-            <button onclick="appendValue('C')">C</button>
-            <button onclick="appendValue('D')">D</button>
-            <button class="operator" onclick="appendOperator('-')">-</button>
-
-            <button onclick="appendValue('M')">M</button>
-            <button class="operator" onclick="appendOperator('*')">*</button>
-            <button class="operator" onclick="appendOperator('/')">/</button>
-            <button onclick="clearDisplay()">C</button>
-
-            <button onclick="calculate()" class="span-four">=</button>
+        <div class="history-panel">
+            <h3>History</h3>
+            <ul id="historyList"></ul>
+            <button onclick="clearHistory()" class="clear-history-btn">Clear History</button>
         </div>
     </div>
     <script src="script.js"></script>

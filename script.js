@@ -56,6 +56,67 @@ let operator = '';
 let firstOperand = '';
 let expression = '';
 let calculationDone = false;
+let calculationHistory = [];
+
+// Load history from localStorage
+const loadHistory = () => {
+    const saved = localStorage.getItem('calculatorHistory');
+    calculationHistory = saved ? JSON.parse(saved) : [];
+    displayHistory();
+};
+
+// Save calculation to history
+const saveToHistory = (expr, result) => {
+    const entry = {
+        expression: expr,
+        result: result,
+        timestamp: new Date().toLocaleString()
+    };
+    calculationHistory.unshift(entry);
+    if (calculationHistory.length > 50) {
+        calculationHistory.pop();
+    }
+    localStorage.setItem('calculatorHistory', JSON.stringify(calculationHistory));
+    displayHistory();
+};
+
+// Display history in UI
+const displayHistory = () => {
+    const historyList = document.getElementById('historyList');
+    if (!historyList) return;
+
+    historyList.innerHTML = '';
+    calculationHistory.forEach((entry, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span class="history-expr">${entry.expression}</span>`;
+        li.title = entry.timestamp;
+        li.onclick = () => restoreFromHistory(index);
+        historyList.appendChild(li);
+    });
+};
+
+// Restore calculation from history
+const restoreFromHistory = (index) => {
+    const entry = calculationHistory[index];
+    if (entry) {
+        currentInput = entry.result;
+        expression = entry.expression;
+        firstOperand = entry.result;
+        operator = '';
+        calculationDone = true;
+        updateDisplay();
+    }
+};
+
+// Clear all history
+const clearHistory = () => {
+    calculationHistory = [];
+    localStorage.removeItem('calculatorHistory');
+    displayHistory();
+};
+
+// Initialize on page load
+window.onload = loadHistory;
 
 const updateDisplay = () => {
     document.getElementById('expression').value = expression;
@@ -135,6 +196,9 @@ const calculate = () => {
     expression += ` = ${romanResult}`;
     currentInput = romanResult;
     updateDisplay();
+
+    // Save to history
+    saveToHistory(expression, romanResult);
 
     firstOperand = currentInput;
     currentInput = '';
