@@ -72,3 +72,114 @@ button:hover {
 .span-four {
     grid-column: span 4;
 }
+
+.history-btn {
+    background-color: #20b2aa;
+    margin-top: 10px;
+}
+
+.history-btn:hover {
+    background-color: #1a9a93;
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+    background-color: #add8e6;
+    margin: 5% auto;
+    padding: 0;
+    border: 2px solid #00008b;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #4682b4;
+    color: white;
+    border-radius: 8px 8px 0 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.close {
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.close:hover {
+    color: #f0f8ff;
+}
+
+.history-list {
+    padding: 20px;
+    max-height: 400px;
+    overflow-y: auto;
+    background-color: #f0f8ff;
+}
+
+.history-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: white;
+    border: 1px solid #0000cd;
+    border-radius: 5px;
+}
+
+.history-expression {
+    font-size: 1.2em;
+    color: #000080;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.history-timestamp {
+    font-size: 0.9em;
+    color: #666;
+}
+
+.history-empty {
+    text-align: center;
+    color: #666;
+    font-size: 1.1em;
+    padding: 40px;
+}
+
+.modal-footer {
+    padding: 15px 20px;
+    background-color: #add8e6;
+    border-radius: 0 0 8px 8px;
+    text-align: center;
+}
+
+.clear-history-btn {
+    background-color: #dc143c;
+    padding: 10px 20px;
+    font-size: 1em;
+}
+
+.clear-history-btn:hover {
+    background-color: #b01030;
+}

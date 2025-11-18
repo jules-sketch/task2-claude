@@ -29,8 +29,25 @@
             <button onclick="clearDisplay()">C</button>
 
             <button onclick="calculate()" class="span-four">=</button>
+
+            <button onclick="toggleHistory()" class="history-btn span-four">History</button>
         </div>
     </div>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Calculation History</h2>
+                <span class="close" onclick="toggleHistory()">&times;</span>
+            </div>
+            <div id="historyList" class="history-list"></div>
+            <div class="modal-footer">
+                <button onclick="clearHistory()" class="clear-history-btn">Clear History</button>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
