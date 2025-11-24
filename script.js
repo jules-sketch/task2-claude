@@ -56,6 +56,7 @@ let operator = '';
 let firstOperand = '';
 let expression = '';
 let calculationDone = false;
+let history = [];
 
 const updateDisplay = () => {
     document.getElementById('expression').value = expression;
@@ -134,10 +135,47 @@ const calculate = () => {
     const romanResult = (typeof result === 'number') ? arabicToRoman(result) : result;
     expression += ` = ${romanResult}`;
     currentInput = romanResult;
+
+    // Add to history
+    history.push({
+        expression: expression,
+        timestamp: new Date().toLocaleString()
+    });
+
     updateDisplay();
 
     firstOperand = currentInput;
     currentInput = '';
     operator = '';
     calculationDone = true;
+};
+
+const toggleHistory = () => {
+    const historyPanel = document.getElementById('historyPanel');
+    if (historyPanel.style.display === 'none' || historyPanel.style.display === '') {
+        showHistory();
+        historyPanel.style.display = 'block';
+    } else {
+        historyPanel.style.display = 'none';
+    }
+};
+
+const showHistory = () => {
+    const historyList = document.getElementById('historyList');
+    if (history.length === 0) {
+        historyList.innerHTML = '<div class="history-item">No calculations yet</div>';
+        return;
+    }
+
+    historyList.innerHTML = history.map((item, index) => `
+        <div class="history-item">
+            <div class="history-expression">${item.expression}</div>
+            <div class="history-timestamp">${item.timestamp}</div>
+        </div>
+    `).reverse().join('');
+};
+
+const clearHistory = () => {
+    history = [];
+    showHistory();
 };

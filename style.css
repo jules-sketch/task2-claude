@@ -72,3 +72,78 @@ button:hover {
 .span-four {
     grid-column: span 4;
 }
+
+.history-btn {
+    background-color: #2e8b57;
+}
+
+.history-btn:hover {
+    background-color: #3cb371;
+}
+
+.history-panel {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f0f8ff;
+    border: 2px solid #00008b;
+    border-radius: 5px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #00008b;
+}
+
+.history-header h3 {
+    margin: 0;
+    color: #000080;
+    font-size: 1.3em;
+}
+
+.clear-history-btn {
+    padding: 8px 15px;
+    font-size: 0.9em;
+    background-color: #dc143c;
+}
+
+.clear-history-btn:hover {
+    background-color: #ff1744;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-item {
+    padding: 12px;
+    background-color: #add8e6;
+    border: 1px solid #4682b4;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.history-item:hover {
+    background-color: #b8dce8;
+}
+
+.history-expression {
+    font-size: 1.2em;
+    color: #000080;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.history-timestamp {
+    font-size: 0.85em;
+    color: #4169e1;
+    font-style: italic;
+}
